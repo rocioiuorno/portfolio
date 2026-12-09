@@ -64,6 +64,11 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--butter);outline:none}
 .cover .sig{position:absolute;z-index:3;left:max(6vw,16px);bottom:clamp(110px,16vh,170px);margin:0;font-size:clamp(38px,4.6vw,70px);line-height:1;color:var(--paper);transform:rotate(-5deg);text-shadow:0 2px 14px rgba(42,8,6,.3)}
 .cover .who{margin:clamp(10px,1.4vw,20px) 0 0;font-size:clamp(17px,2vw,30px);line-height:1;color:var(--coral);letter-spacing:.02em}
 .cover .il{position:absolute;z-index:1}
+.cv-cloud{width:clamp(90px,11vw,170px);height:clamp(90px,11vw,170px);right:max(6vw,16px);bottom:clamp(90px,14vh,160px);color:var(--pink)}
+.cv-spark{width:clamp(60px,6.5vw,104px);height:clamp(60px,6.5vw,104px);left:22%;bottom:40%;color:var(--mar)}
+.cv-zig{width:clamp(40px,4vw,64px);height:clamp(40px,4vw,64px);right:30%;bottom:22%;color:var(--coral)}
+.wk-a{width:clamp(54px,7vw,110px);height:clamp(54px,7vw,110px);left:4%;top:8%;color:var(--blue);transform:rotate(-12deg)}
+.wk-b{width:clamp(54px,7vw,110px);height:clamp(54px,7vw,110px);right:1%;top:38%;color:var(--pink)}
 /* ribbon */
 .ribbon{position:relative;z-index:4;margin-top:-56px;background:var(--coral);color:var(--butter);transform:rotate(-2.2deg);padding:16px 0;overflow:hidden;box-shadow:0 10px 0 var(--mar)}
 .ribbon .tr{display:flex;width:max-content;animation:mq 40s linear infinite}
@@ -227,6 +232,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card.rv{transform:none;transition:none}.ribbon .tr,svg.il,.chero .ill{animation:none}.card .im img,.card .go,.card .ar{transition:none}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sl{grid-template-columns:repeat(2,minmax(0,1fr))}.intro .g,.about .g,.cin{grid-template-columns:minmax(0,1fr)}.cmeta{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.cmeta>div:last-child{grid-column:1/-1}.blk.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){nav ul{display:none}nav .wrap{justify-content:space-between}.cover .me{height:62%}.cover h1{font-size:clamp(52px,16vw,96px)}.cover h1 span{display:block}.s1{left:5%;top:calc(clamp(88px,13vh,130px) + 46vw)}.s2{right:5%;top:calc(clamp(88px,13vh,130px) + 58vw)}.blk.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.about .ph{max-width:360px}.chero .scr img:nth-child(n+4){display:none}}
+@media(max-width:700px){
+ .cover{--tb:calc(clamp(88px,13vh,130px) + 27.5vw + 30px)}
+ .cover .me{height:calc(100% - var(--tb) - 96px)}
+ .s1{left:5%;top:calc(var(--tb) + 14px)}
+ .s2{right:5%;top:calc(var(--tb) + 56px)}
+ .cv-spark{width:44px;height:44px;left:6%;bottom:auto;top:calc(var(--tb) + 150px)}
+ .cv-cloud{width:70px;height:70px;right:-16px;bottom:34%}
+ .cv-zig{width:32px;height:32px;right:14%;bottom:46%}
+ .wk-a{width:42px;height:42px;left:2%;top:-6px}
+ .wk-b{width:42px;height:42px;right:2%;top:-14px}
+ .chero{height:62svh;min-height:420px}
+ .chero.slide{height:auto;min-height:0}
+ .slide .ill{display:none}
+}
 @media(max-width:560px){.grid,.sl{grid-template-columns:minmax(0,1fr)}.blk.pair,.blk.trio{grid-template-columns:minmax(0,1fr)}.cmeta{grid-template-columns:minmax(0,1fr)}.chero .scr img:nth-child(n+3){display:none}.s2{white-space:normal;max-width:60vw}}
 </style>
 </head>
@@ -245,9 +264,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <img class="me" src="img/hero.jpg" alt="Rocío saltando en el cielo con un café en la mano">
   <span class="stk s1">Diseño gráfico y multimedial</span>
   <span class="stk s2">Branding · packaging · editorial · UX/UI</span>
-  <svg class="f il" style="width:clamp(90px,11vw,170px);right:max(6vw,16px);bottom:clamp(90px,14vh,160px);color:var(--pink)" aria-hidden="true"><use href="#i-cloud"/></svg>
-  <svg class="f il" style="width:clamp(60px,6.5vw,104px);left:22%;bottom:40%;color:var(--mar)" aria-hidden="true"><use href="#i-sparkle"/></svg>
-  <svg class="f il" style="width:clamp(40px,4vw,64px);right:30%;bottom:22%;color:var(--coral)" aria-hidden="true"><use href="#i-zig"/></svg>
+  <svg class="f il cv-cloud" aria-hidden="true"><use href="#i-cloud"/></svg>
+  <svg class="f il cv-spark" aria-hidden="true"><use href="#i-sparkle"/></svg>
+  <svg class="f il cv-zig" aria-hidden="true"><use href="#i-zig"/></svg>
   <p class="sig gm">diseñadora gráfica</p>
 </header>
 
@@ -265,8 +284,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <section class="works" id="trabajos"><div class="wrap">
   <div class="wh">
-    <svg class="f il" style="width:clamp(54px,7vw,110px);left:4%;top:8%;color:var(--blue);transform:rotate(-12deg)" aria-hidden="true"><use href="#i-sparkle"/></svg>
-    <svg class="f il" style="width:clamp(54px,7vw,110px);right:5%;top:30%;color:var(--pink)" aria-hidden="true"><use href="#i-flower5"/></svg>
+    <svg class="f il wk-a" aria-hidden="true"><use href="#i-sparkle"/></svg>
+    <svg class="f il wk-b" aria-hidden="true"><use href="#i-flower5"/></svg>
     <span class="sub gm">proyectos destacados</span>
     <h2 class="rk">Trabajos<br>seleccionados</h2>
     <div class="filt" role="group" aria-label="Filtrar proyectos" id="filt"></div>
