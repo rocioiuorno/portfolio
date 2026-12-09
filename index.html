@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Rocío Iuorno</title>
+<meta name="claude:search" content="Portfolio web de una diseñadora gráfica y multimedial, armado como sitio de estudio: portada en el cielo con stickers e ilustraciones de flores y estrellas, cinta en movimiento, grilla de trabajos seleccionados con filtro (branding, packaging, editorial, UX/UI) y casos de estudio a pantalla completa. Paleta bordó, rosa, celeste, manteca y coral; títulos anchos y gruesos, subtítulos en garamond itálica. También: sitio personal, book de diseño, web de estudio creativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a designer's site run like a small studio site (ref two26.studio): big confident type, stickers, the work up front
+   IDEA   her own palette and flower/star illustrations from /estilo dress every page; projects keep their photos, the site keeps one voice
+   PICTURE sky cover with her jump photo; tilted moving ribbon; 3-column "trabajos seleccionados" grid with filter; full-screen cases
+   COLOUR maroon #6e0e0a, pink #f797f7, blue #2a96ee, butter #efe2a0, coral #f2603f (her style sheet) on a pale butter paper
+   TYPE   Rokiest (hers) for every title; Cormorant Garamond italic for subtitles (free stand-in for ITC Garamond Light Condensed Italic); Inter for text
+   LAYOUT nav; cover; ribbon; intro; works header + filter + grid; services; about; contact; stripes; footer.
+          Case: hero (photo, or screens on colour), meta column + brief/solución, image runs, more works. Phone: one column */
+@font-face{font-family:Rokiest;src:url(fonts/Rokiest-Black.otf) format("opentype");font-weight:900;font-display:swap}
+@font-face{font-family:Rokiest;src:url(fonts/Rokiest-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+:root{color-scheme:light;--mar:#6e0e0a;--pink:#f797f7;--blue:#2a96ee;--butter:#efe2a0;--coral:#f2603f;--paper:#fbf6e4;--ink:#2a0806;--sky:#6fa6e6;--g:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.rk{font-family:Rokiest,"Arial Black",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.gm{font-family:"Cormorant Garamond",Garamond,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:var(--g);position:relative}
+.lab{display:inline-block;font:600 12.5px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--mar);color:var(--paper);text-decoration:none;font-weight:600;border:0;cursor:pointer;white-space:nowrap}
+.nav-cta{letter-spacing:.04em}
+.pill i{width:20px;height:20px;border-radius:50%;background:var(--coral);display:inline-block}
+.pill:hover,.pill:focus-visible{background:var(--coral);outline:none}
+.pill:hover i,.pill:focus-visible i{background:var(--butter)}
+svg.f{display:block}
+.il{pointer-events:none}
+svg.il,.chero .ill{animation:spin 80s linear infinite}
+svg.il:nth-of-type(even),.chero .ill:nth-of-type(even){animation-duration:110s;animation-direction:reverse}
+@keyframes spin{from{rotate:0deg}to{rotate:360deg}}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,box-shadow .3s}
+nav.solid{background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(110,14,10,.08)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding-block:12px;max-width:none}
+.brand{font:900 18px/1 Rokiest,sans-serif;text-transform:uppercase;text-decoration:none;display:flex;gap:8px;align-items:center;color:var(--mar)}
+.brand svg{width:26px;height:26px;color:var(--coral)}
+nav ul{display:flex;gap:2px;list-style:none;margin:0 auto;padding:0}
+nav ul a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--mar)}
+nav ul a:hover,nav ul a:focus-visible{background:var(--butter);outline:none}
+/* cover */
+.cover{position:relative;height:min(100svh,900px);min-height:600px;overflow:hidden;background:var(--sky)}
+.cover .blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;transform:scale(3.2);transform-origin:0 0}
+.cover .me{position:absolute;left:50%;bottom:0;height:72%;width:auto;max-width:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent),linear-gradient(transparent,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent),linear-gradient(transparent,#000 14%);mask-composite:intersect}
+.cover .ttl{position:absolute;z-index:2;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;top:clamp(88px,13vh,130px);text-align:left}
+.cover .ttl h1{text-align:center}
+.cover h1{margin:0;font-size:clamp(52px,9.6vw,160px);line-height:.86;color:var(--mar)}
+.cover h1 span{display:inline}
+.stk{position:absolute;z-index:3;background:var(--mar);color:var(--paper);border-radius:999px;padding:9px 18px;font-weight:600;font-size:clamp(13px,1.15vw,15.5px);white-space:nowrap;box-shadow:0 5px 0 rgba(42,8,6,.18)}
+.s1{left:8%;top:calc(clamp(88px,13vh,130px) - 22px);transform:rotate(-8deg);background:var(--butter);color:var(--mar)}
+.s2{right:6%;top:calc(clamp(88px,13vh,130px) + clamp(56px,7vw,116px));transform:rotate(6deg);background:var(--coral)}
+.s3{right:22%;top:calc(clamp(88px,13vh,130px) + clamp(120px,14vw,220px));transform:rotate(-4deg);background:var(--pink);color:var(--mar)}
+.cover .sig{position:absolute;z-index:3;left:max(6vw,16px);bottom:clamp(110px,16vh,170px);margin:0;font-size:clamp(38px,4.6vw,70px);line-height:1;color:var(--paper);transform:rotate(-5deg);text-shadow:0 2px 14px rgba(42,8,6,.3)}
+.cover .who{margin:clamp(10px,1.4vw,20px) 0 0;font-size:clamp(17px,2vw,30px);line-height:1;color:var(--coral);letter-spacing:.02em}
+.cover .il{position:absolute;z-index:1}
+/* ribbon */
+.ribbon{position:relative;z-index:4;margin-top:-56px;background:var(--coral);color:var(--butter);transform:rotate(-2.2deg);padding:16px 0;overflow:hidden;box-shadow:0 10px 0 var(--mar)}
+.ribbon .tr{display:flex;width:max-content;animation:mq 40s linear infinite}
+.ribbon span{font:900 clamp(20px,2.6vw,36px)/1 Rokiest,sans-serif;text-transform:uppercase;white-space:nowrap;padding-right:1.1em;display:flex;align-items:center;gap:1.1em}
+.ribbon span svg{width:1em;height:1em}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* intro */
+.intro{padding:clamp(90px,11vw,160px) 0 clamp(60px,8vw,110px)}
+.intro .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(20px,4vw,60px)}
+.intro .sub{font-size:clamp(30px,3.4vw,52px);line-height:1.08;color:var(--coral);margin-top:-2px}
+.intro p.big{margin:0;font-size:clamp(25px,3.1vw,44px);line-height:1.18;font-weight:500;color:var(--mar);letter-spacing:-.02em;text-wrap:pretty}
+.intro p.big em{font-style:normal;color:var(--coral)}
+.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3vw,40px)}
+.tags span{border-radius:999px;padding:10px 20px;font-weight:600;font-size:15px}
+.tags span:nth-child(1){background:var(--pink);color:var(--mar);transform:rotate(-3deg)}
+.tags span:nth-child(2){background:var(--blue);color:#fff;transform:rotate(2deg)}
+.tags span:nth-child(3){background:var(--butter);color:var(--mar);transform:rotate(-1deg)}
+/* works */
+.works{padding-bottom:clamp(70px,9vw,130px)}
+.wh{text-align:center;margin-bottom:clamp(26px,4vw,50px);position:relative}
+.wh .sub{display:block;font-size:clamp(24px,2.3vw,32px);line-height:1;color:var(--coral)}
+.wh h2{margin:10px 0 0;font-size:clamp(46px,9vw,146px);line-height:.86;color:var(--mar)}
+.wh .il{position:absolute}
+.filt{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:clamp(20px,2.6vw,32px)}
+.filt button{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--mar);background:transparent;color:var(--mar);font-weight:600;cursor:pointer}
+.filt button[aria-pressed="true"],.filt button:hover,.filt button:focus-visible{background:var(--mar);color:var(--paper);outline:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,26px);max-width:1040px;margin-inline:auto}
+.card .im::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.2);pointer-events:none}
+.card .im .go{z-index:2}
+.works{overflow-x:clip}
+.card.rv{transform:perspective(800px) rotate(calc(var(--s,-1)*4deg)) rotateY(calc(var(--s,-1)*16deg)) rotateX(25deg) scale(1.45);transform-origin:50% 50%;transition:transform 1.2s cubic-bezier(.16,.84,.3,1)}
+.card.rv.in{transform:perspective(800px)}
+.morebtn.links{margin:clamp(50px,6vw,90px) 0 0}
+.morebtn a{font-size:16px;padding:14px 26px}
+.card{display:flex;flex-direction:column;gap:14px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink)}
+.card[hidden]{display:none}
+.card .im{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--k)}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .45s}
+.card .im img.b{opacity:0}
+.card:hover .im img.b,.card:focus-visible .im img.b{opacity:1}
+.card:hover .im img,.card:focus-visible .im img{transform:scale(1.04)}
+.card .im .go{position:absolute;right:16px;top:16px;background:var(--mar);color:var(--paper);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;transform:rotate(6deg) scale(.6);opacity:0;transition:.3s cubic-bezier(.2,.7,.2,1)}
+.card:hover .go,.card:focus-visible .go{transform:rotate(6deg);opacity:1}
+.card:focus-visible{outline:none}
+.card:focus-visible .im{outline:3px solid var(--mar);outline-offset:4px}
+.card .meta{display:flex;align-items:center;gap:16px;padding-top:6px}
+.card .ic{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--k)}
+.card .ic svg{width:32px;height:32px;color:var(--kf)}
+.card .nm{flex:1}
+.card b{display:block;font:900 12pt/1 Rokiest,sans-serif;text-transform:uppercase;letter-spacing:.025em;color:var(--mar)}
+.card small{display:block;margin-top:9px;font-family:Inter,sans-serif;font-size:12px;font-weight:500;line-height:1.2;text-transform:uppercase;letter-spacing:.03em;color:var(--coral)}
+.card .ar{flex:none;width:40px;height:40px;border-radius:50%;background:var(--mar);color:var(--paper);display:grid;place-items:center;font-weight:700;transition:transform .3s}
+.card:hover .ar,.card:focus-visible .ar{transform:rotate(-45deg);background:var(--coral)}
+/* services */
+.serv{background:var(--mar);color:var(--paper);padding:clamp(70px,9vw,130px) 0;border-radius:40px 40px 0 0}
+.serv .wh h2{color:var(--butter);font-size:clamp(40px,6.6vw,108px);text-wrap:balance}
+.serv .wh .sub{color:var(--pink)}
+.serv .wh{margin-bottom:0}
+/* showcase carousel */
+.show{overflow:hidden;margin:clamp(20px,3vw,40px) 0 clamp(50px,7vw,100px)}
+.trk{display:flex;gap:12px;width:max-content;will-change:transform}
+.trk a{flex:none;display:block;width:clamp(220px,30vw,440px);aspect-ratio:1;border-radius:12px;overflow:hidden;background:#000;transition:scale .5s cubic-bezier(.16,.84,.3,1)}
+.trk a:nth-child(odd){scale:.95}
+.trk a:hover{scale:1}
+.trk img,.trk video{width:100%;height:100%;object-fit:cover;display:block}
+.sl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sv{border-radius:24px;padding:24px 22px 28px;min-height:300px;display:flex;flex-direction:column;gap:12px}
+.sv svg{width:60px;height:60px;margin-bottom:auto}
+.sv h3{margin:26px 0 0;font-size:clamp(22px,2.1vw,30px);line-height:.95;letter-spacing:.025em}
+.sv p{margin:0;font-size:15px}
+.v1{background:var(--coral);color:#fff}.v1 svg{color:var(--butter)}
+.v2{background:var(--pink);color:var(--mar)}.v2 svg{color:var(--mar)}
+.v3{background:var(--butter);color:var(--mar)}.v3 svg{color:var(--coral)}
+.v4{background:var(--blue);color:#fff}.v4 svg{color:var(--pink)}
+/* about */
+.about{background:var(--mar);color:var(--paper);padding-bottom:clamp(70px,9vw,130px)}
+.about .g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center;background:var(--paper);color:var(--ink);border-radius:32px;padding:clamp(22px,4vw,56px);position:relative;overflow:hidden}
+.about h2{margin:0 0 6px;font-size:clamp(44px,7vw,104px);line-height:.88;color:var(--mar);position:relative;isolation:isolate;display:inline-block}
+.about h2 svg{position:absolute;width:.75em;height:.75em;right:-.95em;top:-.3em;color:var(--pink);z-index:-1}
+.about .ph{position:relative;border-radius:220px 220px 24px 24px;overflow:hidden;aspect-ratio:4/5;max-width:480px}
+.about .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.about .ph .stk{left:16px;bottom:20px;transform:rotate(-6deg);background:var(--coral)}
+.about .hi{font-size:20pt;font-weight:600;line-height:1.1;color:var(--coral);margin:0 0 18px}
+.about p{font-size:17px;max-width:58ch;margin:0 0 14px}
+.about .q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17pt;line-height:1.15;color:var(--mar);margin:22px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+.chips li{border:2px solid var(--mar);color:var(--mar);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.about .il{position:absolute}
+.about p.bio{font-weight:500;color:var(--mar)}
+@media(max-width:560px){.about .il,.contact .il{display:none}}
+/* contact */
+.contact{background:var(--pink);color:var(--mar);padding:clamp(70px,9vw,130px) 0 0;text-align:center;overflow:hidden;position:relative}
+.contact .sig{font-size:clamp(32px,3.6vw,52px);line-height:1;margin:0 0 clamp(14px,1.8vw,26px)}
+.contact h2{margin:6px 0 clamp(26px,3vw,40px);font-size:clamp(54px,12vw,190px);line-height:.84}
+.contact .il{position:absolute}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.links a{display:block;background:var(--mar);color:var(--paper);border-radius:999px;padding:12px 22px;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
+.links a:hover,.links a:focus-visible{background:var(--coral);transform:translateY(-2px)}
+.links a span{opacity:.7;font-weight:400;margin-left:6px}
+.note{font-size:14px;margin:16px 0 0;opacity:.8}
+.stripes{height:64px;margin-top:clamp(60px,8vw,110px);background:repeating-linear-gradient(90deg,var(--pink) 0 30px,var(--butter) 30px 60px)}
+footer{background:var(--butter);color:var(--mar);font-size:14px;font-weight:500}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px}
+/* case */
+#case{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--paper);color:var(--ink);overflow-y:auto}
+#case::backdrop{background:rgba(42,8,6,.55)}
+.cbar{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px var(--g);pointer-events:none}
+.cbar button{pointer-events:auto;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--paper);color:var(--mar);font:600 15px Inter,sans-serif;cursor:pointer;box-shadow:0 2px 12px rgba(42,8,6,.18)}
+.cbar button:hover,.cbar button:focus-visible{background:var(--coral);color:#fff;outline:none}
+.chero{position:relative;height:min(88svh,820px);min-height:460px;overflow:hidden;background:var(--k)}
+.chero>img{width:100%;height:100%;object-fit:cover}
+.chero.photo::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(42,8,6,.6))}
+.chero .scr{position:absolute;inset:11% 0 auto;display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,2vw,28px);padding-inline:var(--g)}
+.chero .scr img{width:clamp(100px,15vw,230px);border-radius:16px;box-shadow:0 18px 40px rgba(42,8,6,.25)}
+.chero .scr img:nth-child(even){margin-top:clamp(20px,4vw,60px)}
+.chero .scr.tab img{width:clamp(130px,21vw,320px);border-radius:10px}
+.chero .ill{position:absolute;color:var(--kf);z-index:0}
+.chero h2{position:absolute;z-index:1;left:var(--g);right:var(--g);bottom:clamp(18px,3vw,40px);margin:0;color:var(--paper);font-size:clamp(42px,8.6vw,146px);line-height:.86;text-wrap:balance}
+.chero:not(.photo) h2{color:var(--kt)}
+.chero.slide{height:auto;min-height:0;padding:clamp(80px,9vw,120px) var(--g) clamp(28px,4vw,50px)}
+.chero.slide>img{position:relative;z-index:1;width:100%;max-width:1180px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 18px 40px rgba(42,8,6,.18)}
+.chero.slide h2{position:relative;left:auto;right:auto;bottom:auto;max-width:1180px;margin:clamp(20px,3vw,36px) auto 0;color:var(--mar)}
+.cin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);padding-block:clamp(40px,6vw,90px)}
+.cmeta{align-self:start;position:sticky;top:90px;display:grid;gap:18px;font-size:15px;margin:0}
+.cmeta dt{font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}
+.cmeta dd{margin:4px 0 0}
+.cmeta .wk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cmeta .wk span{border:1.5px solid var(--mar);color:var(--mar);border-radius:999px;padding:4px 12px;font-size:13.5px}
+.ctext .tl{font-size:clamp(30px,3.2vw,46px);line-height:1.08;color:var(--coral);margin:0 0 clamp(26px,3vw,40px)}
+.ctext h3{margin:0 0 14px;font-size:clamp(28px,3vw,44px);line-height:1;color:var(--mar)}
+.ctext h3:not(:first-child){margin-top:clamp(34px,4vw,56px)}
+.ctext p{margin:0;font-size:clamp(17px,1.45vw,20px);line-height:1.55;max-width:62ch}
+.ctext .dr{display:inline-block;margin-top:22px;font-size:13px;background:var(--butter);color:var(--mar);border-radius:999px;padding:4px 12px;font-weight:600}
+.runs{display:grid;gap:16px;padding-bottom:16px}
+.runs.sm{max-width:960px}
+.chero.dim::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.35)}
+.blk{display:grid;gap:16px}
+.blk.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.blk.pair>figure:only-child{grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}
+@media(max-width:560px){.blk.pair>figure:only-child{width:100%}}
+.blk.mos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.blk.mos>figure:first-child{grid-row:1/3;position:relative}
+.blk.mos>figure:first-child img{position:absolute;inset:0}
+.blk.mos>figure:not(:first-child){aspect-ratio:var(--ar)}
+@media(max-width:560px){.blk.mos{grid-template-columns:minmax(0,1fr)}.blk.mos>figure:first-child{grid-row:auto;aspect-ratio:2/3}}
+.blk.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.blk.quad{grid-template-columns:repeat(4,minmax(0,1fr))}
+.blk figure{margin:0;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--k) 35%,var(--paper))}
+.blk img,.blk video{width:100%;height:100%;object-fit:cover}
+.blk.full img{height:auto}
+.blk.pair figure,.blk.trio figure,.blk.quad figure{aspect-ratio:var(--ar,4/5)}
+.blk figure.fit img{object-fit:contain}
+.blk.zm img{transform:scale(1.5);transform-origin:50% 54%}
+.blk figure.dk{background:#000}.blk figure.dk img{padding:12%}
+.blk.scr{padding:clamp(18px,3vw,40px);border-radius:14px;background:color-mix(in srgb,var(--k) 40%,var(--paper))}
+.blk.scr figure{background:#fff;border-radius:12px;box-shadow:0 10px 26px rgba(42,8,6,.14)}
+.more{padding-block:clamp(50px,7vw,100px)}
+.more .mh{margin-bottom:clamp(20px,3vw,36px)}
+.more .mh .sub{display:block;font-size:clamp(24px,2.3vw,32px);color:var(--coral)}
+.more .mh h3{margin:6px 0 0;font-size:clamp(36px,6vw,88px);line-height:.88;color:var(--mar)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card.rv{transform:none;transition:none}.ribbon .tr,svg.il,.chero .ill{animation:none}.card .im img,.card .go,.card .ar{transition:none}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sl{grid-template-columns:repeat(2,minmax(0,1fr))}.intro .g,.about .g,.cin{grid-template-columns:minmax(0,1fr)}.cmeta{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.cmeta>div:last-child{grid-column:1/-1}.blk.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){nav ul{display:none}nav .wrap{justify-content:space-between}.cover .me{height:62%}.cover h1{font-size:clamp(52px,16vw,96px)}.cover h1 span{display:block}.s1{left:5%;top:calc(clamp(88px,13vh,130px) + 46vw)}.s2{right:5%;top:calc(clamp(88px,13vh,130px) + 58vw)}.blk.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.about .ph{max-width:360px}.chero .scr img:nth-child(n+4){display:none}}
+@media(max-width:560px){.grid,.sl{grid-template-columns:minmax(0,1fr)}.blk.pair,.blk.trio{grid-template-columns:minmax(0,1fr)}.cmeta{grid-template-columns:minmax(0,1fr)}.chero .scr img:nth-child(n+3){display:none}.s2{white-space:normal;max-width:60vw}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<nav id="nav" aria-label="Principal"><div class="wrap">
+  <a class="brand" href="#inicio"><svg><use href="#i-scallop"/></svg>Ro Iuorno</a>
+  <ul><li><a href="#trabajos">Trabajos</a></li><li><a href="#sobre-mi">Sobre mí</a></li></ul>
+  <a class="pill nav-cta" href="https://wa.me/5491134972407" target="_blank" rel="noopener">HABLEMOS</a>
+</div></nav>
+
+<header class="cover" id="inicio">
+  <img class="blur" src="img/hero.jpg" alt="" aria-hidden="true">
+  <div class="ttl"><h1 class="rk"><span>Mi</span> <span>portfolio</span></h1><p class="who rk">Rocío Abril Iuorno</p></div>
+  <img class="me" src="img/hero.jpg" alt="Rocío saltando en el cielo con un café en la mano">
+  <span class="stk s1">Diseño gráfico y multimedial</span>
+  <span class="stk s2">Branding · packaging · editorial · UX/UI</span>
+  <svg class="f il" style="width:clamp(90px,11vw,170px);right:max(6vw,16px);bottom:clamp(90px,14vh,160px);color:var(--pink)" aria-hidden="true"><use href="#i-cloud"/></svg>
+  <svg class="f il" style="width:clamp(60px,6.5vw,104px);left:22%;bottom:40%;color:var(--mar)" aria-hidden="true"><use href="#i-sparkle"/></svg>
+  <svg class="f il" style="width:clamp(40px,4vw,64px);right:30%;bottom:22%;color:var(--coral)" aria-hidden="true"><use href="#i-zig"/></svg>
+  <p class="sig gm">diseñadora gráfica</p>
+</header>
+
+<div class="ribbon" aria-hidden="true"><div class="tr" id="rib"></div></div>
+
+<section class="intro"><div class="wrap g">
+  <span class="sub rk">Un poco sobre mí</span>
+  <div>
+    <p class="big">Me interesa explorar el diseño desde distintas perspectivas: construir identidades, comunicar a través de imágenes, experimentar con la tipografía y encontrar <em>nuevas formas</em> de conectar con las personas.</p>
+    <div class="tags"><span>Creatividad</span><span>Trabajo en equipo</span><span>Compromiso</span></div>
+  </div>
+</div></section>
+
+<div class="show" id="show" aria-label="Selección de trabajos"><div class="trk" id="trk"></div></div>
+
+<section class="works" id="trabajos"><div class="wrap">
+  <div class="wh">
+    <svg class="f il" style="width:clamp(54px,7vw,110px);left:4%;top:8%;color:var(--blue);transform:rotate(-12deg)" aria-hidden="true"><use href="#i-sparkle"/></svg>
+    <svg class="f il" style="width:clamp(54px,7vw,110px);right:5%;top:30%;color:var(--pink)" aria-hidden="true"><use href="#i-flower5"/></svg>
+    <span class="sub gm">proyectos destacados</span>
+    <h2 class="rk">Trabajos<br>seleccionados</h2>
+    <div class="filt" role="group" aria-label="Filtrar proyectos" id="filt"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="morebtn links"><a href="https://www.behance.net/rocioiuorno" target="_blank" rel="noopener">Ver más trabajos <span>↗</span></a></p>
+</div></section>
+
+<section class="serv" id="servicios"><div class="wrap">
+  <div class="wh"><span class="sub gm">mi universo creativo</span><h2 class="rk">Conceptos que se hacen visibles</h2></div>
+</div>
+</section>
+
+<section class="about" id="sobre-mi"><div class="wrap"><div class="g">
+  <svg class="f il" style="width:clamp(60px,7vw,110px);right:-1.5%;bottom:-3%;color:var(--butter)" aria-hidden="true"><use href="#i-cloud"/></svg>
+  <svg class="f il" style="width:clamp(40px,4vw,64px);right:3%;top:4%;color:var(--blue)" aria-hidden="true"><use href="#i-flower6"/></svg>
+  <div class="ph"><img src="img/about.jpg" alt="Rocío sentada con su laptop sobre un pedestal rosa"></div>
+  <div>
+    <h2 class="rk"><svg aria-hidden="true"><use href="#i-flower5"/></svg>Sobre mí</h2>
+    <p class="hi gm">¡Hola! Soy Ro, diseñadora gráfica y multimedial</p>
+    <p class="bio">Me recibí en la Tecnicatura en Diseño Gráfico y Multimedial del IFTS N°27 y me formé en diseño gráfico y UX/UI en Coderhouse. Tengo una mirada práctica para resolver necesidades de comunicación: soy resolutiva, comunicativa y disfruto el trabajo en equipo.</p>
+    <p class="q">Diseñar es mi manera de observar, interpretar y transformar el mundo que me rodea.</p>
+    <ul class="chips"><li>Illustrator</li><li>Photoshop</li><li>After Effects</li><li>Figma</li><li>Canva</li></ul>
+  </div>
+</div></div></section>
+
+<section class="contact" id="contacto">
+  <svg class="f il" style="width:clamp(70px,9vw,140px);left:6%;top:16%;color:var(--coral);transform:rotate(-10deg)" aria-hidden="true"><use href="#i-scallop"/></svg>
+  <svg class="f il" style="width:clamp(60px,8vw,120px);right:7%;top:30%;color:var(--blue)" aria-hidden="true"><use href="#i-sparkle"/></svg>
+  <div class="wrap">
+  <p class="sig gm">¿trabajamos juntos?</p>
+  <h2 class="rk">Hablemos</h2>
+  <ul class="links">
+    <li><a href="mailto:rocioiuorno@gmail.com">Mail <span>↗</span></a></li>
+    <li><a href="https://wa.me/5491134972407" target="_blank" rel="noopener">WhatsApp <span>↗</span></a></li>
+    <li><a href="https://www.behance.net/rocioiuorno" target="_blank" rel="noopener">Behance <span>↗</span></a></li>
+    <li><a href="https://www.linkedin.com/in/rocio-abril-iuorno-760630262/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a></li>
+  </ul>
+</div><div class="stripes" aria-hidden="true"></div></section>
+<footer><div class="wrap"><span>Rocío Abril Iuorno · Diseño gráfico y multimedial</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+
+<dialog id="case" aria-label="Caso de estudio">
+  <div class="cbar"><button id="cclose">← Volver a trabajos</button><button id="cnext">Siguiente →</button></div>
+  <div id="cbody"></div>
+</dialog>
+
+<script>
+{
+/* her illustrations (from /estilo), drawn as symbols */
+const pt=(r,a)=>[(r*Math.sin(a)).toFixed(1),(-r*Math.cos(a)).toFixed(1)];
+const star=(n,ro,ri)=>{let d='';for(let i=0;i<n*2;i++){const[x,y]=pt(i%2?ri:ro,i*Math.PI/n);d+=(i?'L':'M')+x+','+y}return d+'Z'};
+const ring=(n,el)=>{let s='';for(let i=0;i<n;i++)s+=el(i*360/n);return s};
+const S={
+ star8:`<path d="${star(8,50,7)}"/>`,
+ flower5:ring(5,a=>`<circle cx="0" cy="-24" r="22" transform="rotate(${a})"/>`)+'<circle r="22"/>',
+ flower6:ring(6,a=>`<path d="M0,0 C14,-14 9,-40 0,-50 C-9,-40 -14,-14 0,0Z" transform="rotate(${a})"/>`),
+ sun:`<g stroke="currentColor" stroke-width="7" stroke-linecap="round">${ring(8,a=>`<line x1="0" y1="-20" x2="0" y2="-46" transform="rotate(${a})"/>`)}</g><circle r="16"/>`,
+ petals4:ring(4,a=>`<path d="M0,0 C4,-22 22,-38 36,-36 C38,-22 22,-4 0,0Z" transform="rotate(${a})"/>`),
+ spokes5:ring(5,a=>`<path d="M0,0 C7,-14 6,-38 0,-48 C-6,-38 -7,-14 0,0Z" transform="rotate(${a})"/>`),
+ scallop:ring(14,a=>`<circle cx="0" cy="-36" r="12" transform="rotate(${a})"/>`)+'<circle r="38"/>',
+ sparkle:`<path d="M0,-50 C6,-12 12,-6 50,0 C12,6 6,12 0,50 C-6,12 -12,6 -50,0 C-12,-6 -6,-12 0,-50Z"/>`,
+ cloud:ring(10,a=>`<circle cx="0" cy="-34" r="16" transform="rotate(${a})"/>`)+'<circle r="36"/>',
+ pin:`<g stroke="currentColor" stroke-width="5" stroke-linecap="round">${ring(12,a=>`<line x1="0" y1="-8" x2="0" y2="-46" transform="rotate(${a})"/>`)}</g><circle r="12"/>`,
+ quad:ring(4,a=>`<circle cx="0" cy="-22" r="24" transform="rotate(${a+45})"/>`),
+ spokes:`<g stroke="currentColor" stroke-width="16" stroke-linecap="round">${ring(5,a=>`<line x1="0" y1="0" x2="0" y2="-40" transform="rotate(${a})"/>`)}</g>`,
+ cross:ring(4,a=>`<rect x="-11" y="-48" width="22" height="96" rx="2" transform="rotate(${a/2})"/>`),
+ zig:`<path d="${star(18,50,38)}"/>`
+};
+document.getElementById('defs').innerHTML=Object.entries(S).map(([k,v])=>`<symbol id="i-${k}" viewBox="-52 -52 104 104"><g fill="currentColor">${v}</g></symbol>`).join('');
+
+const ri=['flower5','zig','sparkle','scallop','petals4','sun','star8'],rc=['var(--pink)','var(--butter)','var(--blue)','var(--mar)'];
+const rf='Observar, cuestionar, experimentar y crear';
+const rib=[rf,rf,rf,rf].map((w,i)=>`<span>${w}<svg style="color:${rc[i%4]}"><use href="#i-${ri[i]}"/></svg></span>`).join('');
+document.getElementById('rib').innerHTML=rib+rib;
+
+/* project colour from her palette: [background, illustration on it, title on it] */
+const C={mar:['#6e0e0a','#f797f7','#efe2a0'],pink:['#f797f7','#6e0e0a','#6e0e0a'],blue:['#2a96ee','#efe2a0','#fbf6e4'],butter:['#efe2a0','#f2603f','#6e0e0a'],coral:['#f2603f','#efe2a0','#fbf6e4']};
+const P=[
+{id:'bafweek',sec:'Branding',name:'BAFWEEK',tag:'campaña de moda',c:'mar',ic:'star8',cover:'baf-16.jpg',alt:'baf-12.jpg',hero:{img:'baf-9.jpg',dim:1},small:1,
+ brief:'Desarrollar una campaña visual para BAFWEEK inspirada en la estética punk y en el legado de Vivienne Westwood. La propuesta buscó reinterpretar el espíritu rebelde del movimiento, combinando provocación, identidad y experimentación gráfica para construir una comunicación visual con carácter propio.',
+ work:['Conceptualización creativa','Identidad visual de campaña','Afiches y piezas gráficas','Merchandising','Aplicaciones y comunicación visual'],
+ sol:'Una propuesta visual disruptiva que combina experimentación tipográfica, contrastes y recursos gráficos punk para transmitir una identidad rebelde, expresiva y contemporánea.',
+ runs:[{t:'full',i:['baf-11.jpg']},{t:'pair',ar:'2/3',i:['baf-3.png','baf-5.jpg']},{t:'pair',ar:'4/5',i:['baf-13.jpg','baf-12.jpg']},{t:'pair',ar:'3/2',i:['v:baf','baf-7.png'],fit:[0,'d']},{t:'pair',ar:'4/5',i:['baf-8.jpg','baf-15.jpg']},{t:'pair',ar:'3/2',i:['baf-4.jpg','baf-14.jpg']},{t:'full',i:['baf-6.jpg']}]},
+{id:'zaguates',sec:'Branding',name:'Zaguates',tag:'organización de adopción',c:'blue',ic:'flower5',cover:'zag-8.jpg',alt:'zag-10.jpg',hero:{img:'zag-16.jpg',dim:1},small:1,
+ xteam:'Hecho como estudio Amaneciendo, con Celina Pariamachi, Nicole Malvagni y Erika Lobo.',
+ brief:'Desarrollar una nueva identidad visual para Zaguates, una organización dedicada al rescate, cuidado y adopción de animales. El desafío fue construir una marca que transmitiera compromiso, empatía y comunidad.',
+ work:['Estrategia de marca','Identidad visual','Sistema de submarcas','Piezas gráficas','Comunicación institucional','Campaña de concientización'],
+ sol:'Una identidad cercana, expresiva y flexible, capaz de representar los distintos pilares de la organización. El sistema visual articula sus submarcas y construye un lenguaje común que transmite colaboración, cuidado y compromiso con el bienestar animal.',
+ runs:[{t:'pair',ar:'16/9',i:['zag-7.png','v:zag'],fit:[1,0]},{t:'trio',ar:'3/2',i:['zag-6.jpg','zag-14.jpg','zag-15.jpg']},{t:'pair',ar:'3/4',i:['zag-1.jpg','zag-5.jpg']},{t:'full',i:['zag-4.jpg']},{t:'pair',ar:'3/2',i:['zag-8.jpg','zag-9.jpg']},{t:'pair',ar:'3/2',i:['zag-12.jpg','zag-13.jpg']},{t:'full',i:['zag-3.jpg']}]},
+{id:'amaneciendo',sec:'Branding',name:'Amaneciendo',tag:'estudio creativo',c:'coral',ic:'sun',cover:'ama-6.jpg',alt:'ama-9.jpg',hero:{img:'ama-4.jpg',dim:1},small:1,
+ xrole:'Diseño de la identidad visual, el logotipo y sus aplicaciones en totebag y velas, y producción del proyecto.',
+ xteam:'Celina Pariamachi, Rocío Iuorno, Nicole Malvagni y Erika Lobo. Cátedra Paula Caia Zotes.',
+ brief:'Crear la identidad de Amaneciendo, un estudio creativo formado por cuatro integrantes, para comunicar una forma de trabajo basada en la escucha activa y la cercanía. El desafío fue construir una marca cálida y profesional a la vez, que transmitiera calma y confianza en un rubro donde suelen dominar la urgencia y los tonos fríos.',
+ work:['Naming y concepto','Logotipo','Paleta y sistema de formas','Tono y estilo fotográfico','Papelería','Merchandising'],
+ sol:'Una identidad inspirada en el amanecer como símbolo de nuevos comienzos: un logotipo con destellos de sol, una paleta de rosas, naranjas y rojos cálidos, y un sistema de formas orgánicas que se combinan con libertad en cada pieza. El tono es pausado, claro y reconfortante.',
+ runs:[{t:'full',i:['v:ama']},{t:'pair',ar:'16/9',i:['ama-7.jpg','ama-8.jpg']},{t:'mos',ar:'1492/1054',i:['ama-6.jpg','ama-4.jpg','ama-1.jpg']}]},
+{id:'positivity-crunch',sec:'Packaging',name:'Positivity Crunch',tag:'cereal ecofriendly',c:'butter',ic:'petals4',cover:'pc-4.jpg',alt:'pc-2.jpg',hero:{img:'pc-3.jpg',dim:1},small:1,xsolo:1,
+ brief:'Diseñar el packaging de Positivity Crunch, un cereal pensado para una alimentación equilibrada, práctica y consciente. El desafío fue diferenciarse en una góndola saturada de colores estridentes y personajes infantiles, comunicando bienestar, energía y una identidad ecofriendly para jóvenes y adultos de 18 a 35 años.',
+ work:['Naming e identidad','Persona ideal','Estuche de cartulina dúplex','Troquel y original de arte','Pieza promocional'],
+ sol:'Un estuche que apuesta por la calma visual: paleta tierra, formas orgánicas, espigas ilustradas y una tipografía limpia junto a una manuscrita. La cartulina dúplex sin plastificar, con textura tipo kraft, refuerza desde el tacto el carácter sustentable. Donde todo grita, Positivity Crunch transmite naturalidad.',
+ runs:[{t:'full',i:['pc-2.jpg']},{t:'full',i:['pc-1.jpg']},{t:'full',i:['pc-4.jpg']}]},
+{id:'nutrasem',sec:'Packaging',name:'Nutrasem',tag:'rediseño de envase',c:'coral',ic:'scallop',cover:'nu-5.jpg',alt:'nu-3.jpg',hero:{img:'nu-1.jpg',dim:1},small:1,xsolo:1,
+ brief:'Rediseñar el envase de la pasta de maní de Nutrasem, una marca argentina que compite en dietéticas, tiendas orgánicas y supermercados. A partir del análisis del envase original, plástico, de un solo uso y con una etiqueta recargada, el objetivo fue modernizar su identidad, mejorar su impacto en góndola y comunicarlo con claridad.',
+ work:['Investigación del envase','Relevamiento de competencia','Logotipo y etiqueta','Envase reutilizable','Infografías'],
+ sol:'Un frasco de vidrio reutilizable con tapa a rosca y una etiqueta troquelada para retirarla y darle una segunda vida al envase. La nueva etiqueta gana aire y legibilidad, con un dorado que lleva el producto a un lugar más premium y gourmet. El dorso suma una receta de la marca.',
+ runs:[{t:'pair',ar:'3/2',i:['nu-2.jpg','nu-3.jpg']},{t:'full',i:['nu-4.jpg']},{t:'full',i:['nu-5.jpg']}]},
+{id:'nivea',sec:'Packaging',name:'Nivea Blackberry Shine',tag:'blíster troquelado',c:'pink',ic:'flower6',cover:'ni-5.jpg',alt:'ni-4.jpg',hero:{img:'ni-3.jpg',dim:1},small:1,xsolo:1,
+ brief:'Diseñar el packaging de Blackberry Shine, una variedad del protector labial de Nivea con fórmula vegana, manteca de karité y aceites naturales. El desafío fue crear un blíster que respetara la identidad de la marca y le diera a la variedad una personalidad propia, fácil de reconocer en exhibidor.',
+ work:['Blíster frente y dorso','Ilustración','Troquel con forma','Original de arte','Información legal'],
+ sol:'Un blíster troquelado con la silueta de una mora que rompe el formato rectangular y se destaca colgado. La paleta violeta, la ilustración del fruto y una tipografía bold junto a una manuscrita comunican el sabor con un tono fresco, sin perder el azul de Nivea como ancla de marca.',
+ runs:[{t:'pair',ar:'1131/1600',i:['ni-2.png','ni-1.png'],fit:[1,1]},{t:'full',i:['ni-4.jpg']},{t:'full',i:['ni-5.jpg']}]},
+{id:'hartazgo',sec:'Packaging',name:'Hartazgo',tag:'etiqueta de vino',c:'pink',ic:'zig',cover:'vino-1.jpg',alt:'vino-3.jpg',hero:{img:'vino-1.jpg',dim:1,st:'object-position:50% 42%'},small:1,
+ brief:'Diseñar la etiqueta de Hartazgo, un vino con espíritu rebelde. El desafío fue que la botella se plantara distinto en la góndola de vinos, donde predominan los códigos clásicos y sobrios.',
+ work:['Concepto','Diseño de etiqueta','Ilustración y fotomontaje','Información técnica','Mockups'],
+ sol:'La etiqueta convierte el nombre en imagen: un rostro que grita, trabajado en trama de semitono, con la marca cruzándole los ojos como una franja de censura. El amarillo flúor, el magenta, las manchas de tinta y una tipografía desgastada rompen con la sobriedad de la góndola de vinos. El dorso mantiene el mismo lenguaje, con textos inclinados y la frase “el grito que se bebe” como cierre del concepto.',
+ runs:[{t:'trio zm',ar:'2/3',i:['vino-3.jpg','vino-5.jpg','vino-4.jpg']}]},
+{id:'el-corazon-delator',sec:'Editorial',name:'El corazón delator',tag:'diseño editorial',c:'butter',ic:'cross',cover:'poe-1.jpg',alt:'poe-5.jpg',hero:{img:'poe-8.jpg',dim:1},small:1,
+ brief:'Diseñar una edición de El corazón delator y otros cuentos de Edgar Allan Poe: tapa, contratapa, índice y páginas interiores, con una propuesta que trasladara la tensión del relato a la tipografía.',
+ work:['Tapa y contratapa','Índice','Puesta en página','Tipografía expresiva','Mockups'],
+ sol:'Una tapa negra donde el título se sostiene firme y el resto de las letras se dispersa, con acentos en rojo. Adentro, la tipografía se desordena en los momentos de mayor tensión, y el índice juega con números grandes y palabras que caen.',
+ runs:[{t:'pair',ar:'3/2',i:['poe-4.jpg','poe-3.jpg']},{t:'full',i:['poe-2.jpg']},{t:'pair',ar:'4/3',i:['poe-6.jpg','poe-7.jpg']},{t:'full',i:['poe-5.jpg']}]},
+{id:'nicco',sec:'UX/UI',name:'Nicco by Nicolo',tag:'investigación UX/UI para app',c:'butter',ic:'cloud',cover:'nicolo-1.jpg',cpos:'84% 50%',alt:'nicolo-5.jpg',apos:'60% 50%',hero:{img:'nicolo-1.jpg',slide:1},small:1,xsolo:1,
+ xmore:[['Materia','Seminario de tendencias en DGyM'],['Profesor','Pablo Roldán']],
+ brief:'Diseñar una app para Nicolo, una heladería artesanal, que simplifique la compra de helados, permita personalizar los pedidos y mejore la experiencia de sus clientes.',
+ work:['Investigación UX/UI','Onboarding con personaje','Registro','Flujo de pedido','Pago y seguimiento','Sistema de fidelización'],
+ sol:'Una app guiada por Don Nicco, un heladero que trae su tradición desde Italia. El pedido se arma en seis pasos claros: pote, sabores, extras, resumen, pago y estado del pedido. Para fidelizar, cada compra suma sellos en un pasaporte, desbloquea destinos inspirados en Italia y da acceso a beneficios como envíos sin cargo.',
+ runs:[{t:'full',i:['nicolo-2.jpg']},{t:'full',i:['nicolo-3.jpg']},{t:'full',i:['nicolo-4.jpg']},{t:'full',i:['nicolo-5.jpg']}]}
+];
+
+const col=p=>{const[k,kf,kt]=C[p.c];return `--k:${k};--kf:${kf};--kt:${kt}`};
+const card=p=>`<button class="card" data-id="${p.id}" data-sec="${p.sec}" style="${col(p)}"><div class="im"><img src="img/${p.cover}" alt="" loading="lazy"${p.cpos?` style="object-position:${p.cpos}"`:''}><img class="b" src="img/${p.alt}" alt="" loading="lazy"${p.apos?` style="object-position:${p.apos}"`:''}><span class="go">Ver caso</span></div><div class="meta"><span class="ic" aria-hidden="true"><svg><use href="#i-${p.ic}"/></svg></span><span class="nm"><b>${p.name}</b><small>${p.tag}</small></span><span class="ar" aria-hidden="true">→</span></div></button>`;
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map(card).join('');
+const cats=['Todos',...new Set(P.map(p=>p.sec))];
+const filt=document.getElementById('filt');
+filt.innerHTML=cats.map((c,i)=>`<button aria-pressed="${!i}" data-f="${c}">${c}</button>`).join('');
+filt.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  filt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  grid.querySelectorAll('.card').forEach(c=>c.hidden=!(b.dataset.f==='Todos'||c.dataset.sec===b.dataset.f));tilt()});
+// reveal: cards start tilted in 3D and settle flat as they enter the viewport
+const tilt=()=>{let k=0;grid.querySelectorAll('.card').forEach(c=>{if(!c.hidden){c.style.setProperty('--s',k%3===1?1:-1);k++}})};
+tilt();
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  grid.querySelectorAll('.card').forEach(c=>{c.classList.add('rv');io.observe(c)});
+}
+
+const fig=(src,fit)=>src.startsWith('v:')?`<figure><video src="vid/${src.slice(2)}.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Logo animado"></video></figure>`:`<figure${fit?` class="fit${fit==='d'?' dk':''}"`:''}><img src="img/${src}" alt="" loading="lazy"></figure>`;
+const dlg=document.getElementById('case'),body=document.getElementById('cbody');
+let cur=0;
+const hero=p=>p.hero.slide
+ ?`<div class="chero slide"><svg class="ill" style="width:clamp(70px,9vw,140px);left:3%;top:8%" aria-hidden="true"><use href="#i-${p.ic}"/></svg><svg class="ill" style="width:clamp(50px,6vw,96px);right:3%;bottom:14%" aria-hidden="true"><use href="#i-sparkle"/></svg><img src="img/${p.hero.img}" alt="${p.name}"><h2 class="rk">${p.name}</h2></div>`
+ :p.hero.img
+ ?`<div class="chero photo${p.hero.dim?' dim':''}"><img src="img/${p.hero.img}" alt="${p.name}"${p.hero.st?` style="${p.hero.st}"`:''}><h2 class="rk">${p.name}</h2></div>`
+ :`<div class="chero"><svg class="ill" style="width:clamp(90px,12vw,190px);left:4%;top:16%" aria-hidden="true"><use href="#i-${p.ic}"/></svg><svg class="ill" style="width:clamp(60px,8vw,120px);right:5%;top:52%" aria-hidden="true"><use href="#i-sparkle"/></svg><div class="scr${p.hero.tab?' tab':''}">${p.hero.scr.map(s=>`<img src="img/${s}" alt="">`).join('')}</div><h2 class="rk">${p.name}</h2></div>`;
+const open=id=>{const i=P.findIndex(p=>p.id===id);if(i<0)return;cur=i;const p=P[i];
+ dlg.setAttribute('style',col(p));
+ const others=[1,2,3].map(k=>P[(i+k)%P.length]);
+ body.innerHTML=`${hero(p)}
+ <div class="wrap cin">
+  <dl class="cmeta">
+   <div><dt>Categoría</dt><dd>${p.sec} · ${p.tag}</dd></div>
+   ${p.solo?'<div><dt>Proyecto</dt><dd>Individual</dd></div>':''}
+   ${p.role?`<div><dt>Mi rol</dt><dd>${p.role}</dd></div>`:''}
+   ${p.team?`<div><dt>Equipo</dt><dd>${p.team}</dd></div>`:''}
+   ${(p.more||[]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
+   <div><dt>Se trabaja</dt><dd class="wk">${p.work.map(w=>`<span>${w}</span>`).join('')}</dd></div>
+  </dl>
+  <div class="ctext">${p.tl?`<p class="tl gm">${p.tl}</p>`:''}<h3 class="rk">El brief</h3><p>${p.brief}</p><h3 class="rk">La solución</h3><p>${p.sol}</p>${p.draft?'<span class="dr">Texto en borrador</span>':''}</div>
+ </div>
+ <div class="wrap runs${p.small?' sm':''}">${p.runs.map(b=>`<div class="blk ${b.t}${b.scr?' scr':''}" style="--ar:${b.ar||'4/5'}">${b.i.map((s,j)=>fig(s,b.fit&&b.fit[j])).join('')}</div>`).join('')}</div>
+ <div class="wrap more"><div class="mh"><span class="sub gm">seguí mirando</span><h3 class="rk">Más trabajos</h3></div><div class="grid">${others.map(card).join('')}</div></div>`;
+ if(!dlg.open){dlg.showModal();document.body.classList.add('lock')}dlg.scrollTop=0;
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)};
+const close=()=>{if(dlg.open)dlg.close()};
+dlg.addEventListener('close',()=>{document.body.classList.remove('lock');body.innerHTML='';history.replaceState(null,'','#trabajos');document.getElementById('trabajos').scrollIntoView()});
+document.addEventListener('click',e=>{const c=e.target.closest('.card[data-id]');if(c){e.preventDefault();open(c.dataset.id)}});
+document.getElementById('cclose').onclick=close;
+document.getElementById('cnext').onclick=()=>open(P[(cur+1)%P.length].id);
+const route=()=>{const id=location.hash.slice(1);if(P.some(p=>p.id===id))open(id)};
+window.addEventListener('hashchange',route);route();
+// showcase carousel: endless drift, speeds up with scroll, pauses on hover
+{const S=[['baf-16.jpg','bafweek'],['zag-12.jpg','zaguates'],['poe-8.jpg','el-corazon-delator'],['pc-1.jpg','positivity-crunch'],['nu-5.jpg','nutrasem'],['ni-5.jpg','nivea'],['baf-4.jpg','bafweek']];
+ const tk=document.getElementById('trk'),sh=document.getElementById('show');
+ const sl=([s,id])=>{const t=P.find(p=>p.id===id).name;return `<a href="#${id}" aria-label="Ver ${t}">${s.startsWith('v:')?`<video src="vid/${s.slice(2)}.mp4" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="img/${s}" alt="${t}">`}</a>`};
+ tk.innerHTML=S.map(sl).join('')+S.map(sl).join('').replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ');
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let x=0,v=0,last=scrollY,hov=false,vis=false,t0=performance.now();
+ sh.onmouseenter=()=>hov=true;sh.onmouseleave=()=>hov=false;
+ new IntersectionObserver(([e])=>{vis=e.isIntersecting;tk.querySelectorAll('video').forEach(m=>vis?m.play().catch(()=>{}):m.pause())}).observe(sh);
+ const step=n=>{const dt=Math.min(n-t0,50)/1000;t0=n;const d=scrollY-last;last=scrollY;v+=(Math.abs(d)*6-v)*.08;
+  if(vis&&!red){x-=(hov?8:45+v)*dt;const w=tk.scrollWidth/2;if(-x>=w)x+=w;tk.style.transform=`translateX(${x}px)`}
+  requestAnimationFrame(step)};requestAnimationFrame(step)}
+const nav=document.getElementById('nav');const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body>
+</html>
